@@ -1,57 +1,68 @@
 import os
-print("VDtime_v1_beta")
+while True:
+    cc = input("Enter your OS.\nLinux / Win\n:").upper()
+    if cc != "LINUX" and cc != "WIN":
+        print("Check your input.")
+    else:
+        break
+print("VDtime_v1.1_beta")
 none = " - ❌"
 yes = " - ✅"
 task = []
 def pause():
-    input("Нажми Enter, чтобы продолжить!")
+    input("Press Enter to continue!")
+def clear():
+    if cc == "LINUX":
+        os.system('clear')
+    elif cc == "WIN":
+        os.system('cls')
 while True:
-    os.system('clear')
-    choice =  input("Выбери дейсивие!\nA) Посмотреть список\nB) Добавить элемент\nD) Выполнить задачу\nC) Удалить элемент\n:").upper()
+    clear()
+    choice =  input("Choose an action!\nA) View list\nB) Add item\nD) Complete task\nC) Delete item\n:").upper()
     if choice == "A":
         if task != []:
-            os.system('clear')
+            clear()
             for item in task:
-                print("Список задач: " + item)
+                print("Task list: " + item)
             pause()
 
         else:
-            os.system('clear')
-            print("Список пустой!")
+            clear()
+            print("The list is empty!")
             pause()
     elif choice == "B":
-        mission = input("Запиши задачу:")
+        mission = input("Write a task:")
         if mission != "":
 
             full_task = mission + none
             task.append(full_task)
-            os.system('clear')
+            clear()
             for item in task:
-                print("Список задач: " + item)
+                print("Task list: " + item)
             pause()
         else:
-            os.system('clear')
-            print("Нельзя оставлять пустую строку!")
+            clear()
+            print("Cannot leave an empty string!")
             pause()
     elif choice == "D":
         if task != []:
             task[0] = task[0].replace(none, yes)
-            os.system('clear')
+            clear()
             for item in task:
-                print("Список задач: " + item)
+                print("Task list: " + item)
             pause()
         else:
-            os.system('clear')
-            print("список пуст")
+            clear()
+            print("The list is empty")
             pause()
     elif choice == "C":
         if task != []:
             task.pop()
-            os.system('clear')
+            clear()
             for item in task:
-                print("Список задач: " + item)
+                print("Task list: " + item)
             pause()
         else:
-            os.system('clear')
-            print("Список уже пустой.")
+            clear()
+            print("The list is already empty.")
             pause()
